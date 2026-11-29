@@ -22,3 +22,19 @@ authors = ["Sunrise port: Joeypc6", "jurrejelle", "AminoGlycoSide148", "GTNewHor
 homepage = "https://github.com/Joeypc6/ModernMarkings-Sunrise"
 issues = "https://github.com/Joeypc6/ModernMarkings-Sunrise/issues"
 categories = ["decoration"]
+
+[[screenshots]]
+path = "page/1-signs.jpg"
+caption = "Wall signs: hazard symbols, voltage tiers, first aid, fire extinguisher, exit, arrows, numbers and letters."
+
+[[screenshots]]
+path = "page/2-floor.jpg"
+caption = "Floor markings: a yellow lane with a T crossing and arrows, white lanes, hazard lines, signs and letters."
+
+[[screenshots]]
+path = "page/3-guide.jpg"
+caption = "The W guide (with GuideME): a page for every group of markings."
+
+[[screenshots]]
+path = "page/4-stonecutter.jpg"
+caption = "The stonecutter turns any floor marking into any other floor marking, and the same for wall markings."
