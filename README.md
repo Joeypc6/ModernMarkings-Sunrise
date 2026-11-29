@@ -1,4 +1,15 @@
+<img src="docs/images/icon.png" alt="Modern Markings icon" width="96" align="right">
+
 # Modern Markings for Sunrise
+
+![Wall signs: hazard symbols, voltage tiers, first aid, fire extinguisher, exit, arrows, numbers and letters](docs/images/1-signs.jpg)
+
+| | |
+|---|---|
+| ![Floor markings: lanes, a T crossing, arrows, hazard lines, signs and letters](docs/images/2-floor.jpg) | ![The W guide with GuideME](docs/images/3-guide.jpg) |
+| Floor markings | The W guide (with GuideME) |
+| ![The stonecutter turns any marking into any other of its kind](docs/images/4-stonecutter.jpg) | |
+| The stonecutter | |
 
 Floor and wall markings for [Sunrise](https://playsunrise.net) (Minecraft Java 26.3): lines, arrows, crossings,
 hazard stripes, warning signs, letters, numbers and voltage signs. 87 floor markings and 83 wall markings.
