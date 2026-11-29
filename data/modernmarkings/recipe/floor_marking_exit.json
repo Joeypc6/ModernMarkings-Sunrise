@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "X": "minecraft:paper",
+    "Y": "minecraft:oak_planks"
+  },
+  "pattern": [
+    "X",
+    "Y"
+  ],
+  "result": {
+    "id": "modernmarkings:floor_marking_exit",
+    "count": 64
+  }
+}

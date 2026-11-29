@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "modernmarkings:block/marking_blue_singleline"
+  }
+}

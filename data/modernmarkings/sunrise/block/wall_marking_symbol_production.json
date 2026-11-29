@@ -1,0 +1,67 @@
+{
+  "template": "minecraft:ladder",
+  "shapes": {
+    "properties": [
+      "facing"
+    ],
+    "values": {
+      "north": [
+        [
+          0,
+          0,
+          0.99,
+          1,
+          1,
+          1
+        ]
+      ],
+      "south": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0.01
+        ]
+      ],
+      "west": [
+        [
+          0.99,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "east": [
+        [
+          0,
+          0,
+          0,
+          0.01,
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "properties": {
+    "hardness": 0.0,
+    "explosion_resistance": 0.0,
+    "sounds": "minecraft:stone",
+    "occludes": false,
+    "push_reaction": "PUSH_PULL",
+    "ignited_by_lava": true
+  },
+  "collision_shapes": {
+    "default": []
+  },
+  "components": {
+    "minecraft:cooking_fuel": {
+      "burn_time": 4,
+      "speed_multiplier": 1.0
+    }
+  }
+}

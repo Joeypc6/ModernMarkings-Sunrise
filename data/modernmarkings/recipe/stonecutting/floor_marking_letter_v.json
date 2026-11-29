@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#modernmarkings:floor_markings",
+  "result": {
+    "id": "modernmarkings:floor_marking_letter_v",
+    "count": 1
+  }
+}

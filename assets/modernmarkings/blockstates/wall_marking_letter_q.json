@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "modernmarkings:block/wall_marking_letter_q"
+    },
+    "facing=east": {
+      "model": "modernmarkings:block/wall_marking_letter_q",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "modernmarkings:block/wall_marking_letter_q",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "modernmarkings:block/wall_marking_letter_q",
+      "y": 270
+    }
+  }
+}

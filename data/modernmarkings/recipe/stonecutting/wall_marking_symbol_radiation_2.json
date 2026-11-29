@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#modernmarkings:wall_markings",
+  "result": {
+    "id": "modernmarkings:wall_marking_symbol_radiation_2",
+    "count": 1
+  }
+}

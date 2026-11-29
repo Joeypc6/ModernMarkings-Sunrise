@@ -1,0 +1,6 @@
+{
+  "parent": "modernmarkings:block/wall_marking",
+  "textures": {
+    "marking": "modernmarkings:block/marking_number_period"
+  }
+}

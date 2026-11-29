@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "modernmarkings:block/floor_marking_yellow_end"
+    },
+    "facing=east": {
+      "model": "modernmarkings:block/floor_marking_yellow_end",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "modernmarkings:block/floor_marking_yellow_end",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "modernmarkings:block/floor_marking_yellow_end",
+      "y": 270
+    }
+  }
+}

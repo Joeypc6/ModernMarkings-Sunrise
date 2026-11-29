@@ -1,0 +1,6 @@
+{
+  "parent": "modernmarkings:block/floor_marking",
+  "textures": {
+    "marking": "modernmarkings:block/marking_blue_hazardline"
+  }
+}

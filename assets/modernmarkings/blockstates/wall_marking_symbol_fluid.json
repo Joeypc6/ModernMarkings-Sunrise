@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "modernmarkings:block/wall_marking_symbol_fluid"
+    },
+    "facing=east": {
+      "model": "modernmarkings:block/wall_marking_symbol_fluid",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "modernmarkings:block/wall_marking_symbol_fluid",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "modernmarkings:block/wall_marking_symbol_fluid",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "modernmarkings:block/wall_marking_voltage_zpm"
+    },
+    "facing=east": {
+      "model": "modernmarkings:block/wall_marking_voltage_zpm",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "modernmarkings:block/wall_marking_voltage_zpm",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "modernmarkings:block/wall_marking_voltage_zpm",
+      "y": 270
+    }
+  }
+}

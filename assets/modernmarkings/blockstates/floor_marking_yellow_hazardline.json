@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "modernmarkings:block/floor_marking_yellow_hazardline"
+    },
+    "facing=east": {
+      "model": "modernmarkings:block/floor_marking_yellow_hazardline",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "modernmarkings:block/floor_marking_yellow_hazardline",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "modernmarkings:block/floor_marking_yellow_hazardline",
+      "y": 270
+    }
+  }
+}
