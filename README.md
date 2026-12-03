@@ -2,14 +2,17 @@
 
 # Modern Markings for Sunrise
 
-![Wall signs: hazard symbols, voltage tiers, first aid, fire extinguisher, exit, arrows, numbers and letters](docs/images/1-signs.jpg)
+**Dev 814d486 alpha.** [v0.4.1-alpha.1](https://github.com/Joeypc6/ModernMarkings-Sunrise/releases/tag/v0.4.1-alpha.1) passed standalone gameplay and reload checks on [Sunrise Dev 814d486](https://github.com/sunrise-org/sunrise/releases/tag/dev-2026-12-02-814d486). Combined GuideME testing is pending because the launcher rejects its built-in JEI dependency stamp. [v0.4.0](https://github.com/Joeypc6/ModernMarkings-Sunrise/releases/tag/v0.4.0) is the stable release for Dev ba1f24e.
+
+
+![Wall signs for electrical hazards, voltage tiers, first aid and exits above yellow floor arrows](docs/images/1-signs.jpg)
 
 | | |
 |---|---|
-| ![Floor markings: lanes, a T crossing, arrows, hazard lines, signs and letters](docs/images/2-floor.jpg) | ![The W guide with GuideME](docs/images/3-guide.jpg) |
-| Floor markings | The W guide (with GuideME) |
-| ![The stonecutter turns any marking into any other of its kind](docs/images/4-stonecutter.jpg) | |
-| The stonecutter | |
+| ![Yellow floor lines and arrows, white lanes, black-and-white hazard stripes and lettering](docs/images/2-floor.jpg) | ![The W guide with GuideME, captured on v0.4.0](docs/images/3-guide.jpg) |
+| Floor markings on Dev 814d486 | The W guide on v0.4.0 |
+| ![Stonecutter showing alternate floor-marking patterns, captured on v0.4.0](docs/images/4-stonecutter.jpg) | |
+| The stonecutter on v0.4.0 | |
 
 Floor and wall markings for [Sunrise](https://playsunrise.net) (Minecraft Java 26.3): lines, arrows, crossings,
 hazard stripes, warning signs, letters, numbers and voltage signs. 87 floor markings and 83 wall markings.
