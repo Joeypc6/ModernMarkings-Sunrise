@@ -1,58 +1,59 @@
 # Modern Markings: parity with the Java mod
 
 Audited 2026-12-05 against GTNH's [ModernMarkings](https://github.com/GTNewHorizons/ModernMarkings) 0.4.0 (Minecraft 1.7.10, commit `cfba350`).
-Releases audited: v0.4.0 (Sunrise Dev `ba1f24e`) and v0.4.1-alpha.1 (Dev `814d486`), which share the same gameplay code and resources.
 
-**Parity: 89% (184 of 206 rows are Same).**
+**Parity: 96% (198 of 206 rows are Same)** for the current source, version 0.4.2, which is **not released yet**. The released v0.4.0 and v0.4.1-alpha.1 scored 89% (184 of 206): they take only oak planks, allow markings on glass and differ on wall placement.
 
-170 of the rows are the individual marking blocks. Counting only the 36 item and behaviour rows, 14 are Same (39%), 13 Differ and 9 are Untested.
+170 of the rows are the individual marking blocks. Counting only the 36 item and behaviour rows, 28 are Same (78%), 5 Differ and 3 are Untested.
 
 No rows are Missing or Engine-blocked. The original has no screen, config option, command, entity or world generation. The in-game guide is an addition of this port and is not counted.
+
+Evidence: in-game runs on the Windows PC with Sunrise Dev `814d486`, package sha256 `e51c8022e584e26c5eb93fa3dc3721cd29d1e8d8270e8358e9e588b126fd7f93` (source commit `595ef093260c`, local until release): `tests/ingame.sh` 53 of 53 checks, reload 51 of 51, `tests/extra.sh` 7 of 7, 0 panics. Step and screenshot names below refer to those runs.
 
 ## Items and behaviour
 
 | Feature | Status | Evidence or difference |
 |---|---|---|
-| Chalk item: name, icon, stacks to 64, no use, no recipe | Same | Texture and name match; seen in the guide in game |
-| Creative tab: name, chalk icon, item order | Untested | Written from the original block list; the tab has not been opened in a test |
-| Floor marking lies on the floor with the top of the texture toward where the placer looked | Same | In-game facing checks and screenshots |
-| Wall marking lies on the wall and reads correctly from the front | Same | Screenshots of north and south facings; east and west use the same rotated model |
+| Chalk item: name, icon, stacks to 64, no use | Same | PC extra phase: stacks 64 + 6, using it places nothing (x4_chalk) |
+| Creative tab: name, chalk icon, item order | Same | PC screenshot x5_creative_tab: "Modern Markings Mod", chalk icon, original order |
+| Floor marking lies on the floor with the top of the texture toward where the placer looked | Same | PC step 2 and screenshots 14_* |
+| Wall marking lies on the wall and reads correctly from the front | Same | PC screenshots x2_wall_north, south, west, east: the letter F reads correctly |
 | Thickness of the overlay | Differs | 0.1 pixel, original 0.008 pixel |
 | Item in inventory and hand | Differs | Flat icon of the texture; the original drew a tilted flat tile |
-| Floor marking turns to face the placer (four directions) | Same | In game: north, south, east, west |
-| Which blocks can hold a floor marking | Differs | Any full sturdy top face, so glass is accepted; the original refused glass and other see-through blocks |
-| Floor marking drops when the block below is removed | Same | In game |
-| Wall marking placed by clicking a wall | Differs | Checks the clicked wall; the original checked the wall in the look direction |
-| Wall marking placed by clicking the floor or ceiling | Differs | If there is no wall ahead it may attach to another adjacent wall; the original refused |
-| Which blocks can hold a wall marking | Differs | Any sturdy side face, so glass is accepted; the original refused glass |
-| Wall marking drops when its wall is removed | Same | In game |
-| No collision | Same | In game: walked through and over |
-| Not climbable | Same | In game |
+| Floor marking turns to face the placer (four directions) | Same | PC step 2: north, south, east, west PASS |
+| Which blocks can hold a floor marking | Same | PC step 3: refused on bottom slab, fence, glass, glowstone, ice, leaves, redstone block; held by top slab, top stairs, planks, hopper, stone |
+| Floor marking drops when the block below is removed | Same | PC step 4 |
+| Wall marking placed by clicking a wall | Same | PC step 5: east and west faces (needs the wall in the look direction, as MarkingWall) |
+| Wall marking placed by clicking the floor or ceiling | Same | PC step 5: faces along the look direction, drops at the next update with nothing behind; nothing without a wall ahead |
+| Which blocks can hold a wall marking | Same | PC step 5: refused on glass; same solid-face rule as floor markings |
+| Wall marking drops when its wall is removed | Same | PC step 6 |
+| No collision | Same | PC step 7 |
+| Not climbable | Same | PC step 7 |
 | Targeting outline of a floor marking | Differs | Thin visible outline; the original drew it at the world origin, so none was visible |
-| Targeting outline of a wall marking | Same | Same 0.01 block thickness (code) |
-| Breaks instantly with anything and drops itself | Same | In game |
-| No blast resistance | Untested | Set in the block data; no explosion test |
+| Targeting outline of a wall marking | Same | PC extra phase: targeted on all four facings; 0.01 block as the original |
+| Breaks instantly with anything and drops itself | Same | PC step 8: as fast as a torch (1 tick), drops itself |
+| No blast resistance | Same | PC step 12d: destroyed by TNT |
 | Stone sounds for place, break and step | Untested | Set in the block data; tests run muted |
-| Water washes floor markings away | Same | In game: washed away and dropped |
-| Water and lava wash wall markings away | Differs | Wall markings can be waterlogged and stay |
-| Lava washes floor markings away | Untested | Covered by the same block tag as water; not tested |
-| Nearby lava can set the marking on fire | Untested | Set in the block data; not tested |
-| Pistons push markings | Untested | Set in the block data; not tested |
-| Colour on maps | Differs | Floor markings show as white and wall markings not at all; the original used the carpet material grey (code) |
-| Emits no light and does not block light | Untested | Set in the block data; not measured |
-| Marking items stack to 64 | Same | In game |
-| Placed markings and their facing survive save and reload | Same | In game: 51 of 51 identical |
-| Crafting recipe for 64 Exit floor markings | Differs | Only oak planks; the original took any planks |
-| Crafting recipe for 64 Exit wall markings | Differs | Only oak planks; the original took any planks |
+| Water washes floor markings away | Same | PC step 12 |
+| Water and lava wash wall markings away | Same | PC step 12b |
+| Lava washes floor markings away | Same | PC step 12b |
+| Nearby lava can set the marking on fire | Same | PC step 12f: fire appears beside lava; none on bare stone |
+| Pistons push markings | Same | PC step 12c: pushed one cell, facing kept |
+| Colour on maps | Same | PC screenshot x1_map: floor and wall markings the same grey as cobweb (the cloth colour), not white |
+| Emits no light | Same | PC step 12e: block light 0 in a closed cell |
+| Marking items stack to 64 | Same | PC steps 9 and 10 |
+| Placed markings and their facing survive save and reload | Same | PC reload phase: 51 of 51 identical; also from a world saved with v0.4.1-alpha.1 |
+| Crafting recipe for 64 Exit floor markings | Same | PC step 9, with birch planks |
+| Crafting recipe for 64 Exit wall markings | Same | PC step 9, with birch planks |
 | Changing floor markings into each other (Chisel group "Floor blocks") | Differs | Stonecutter instead of Chisel |
 | Changing wall markings into each other (Chisel group "Wall blocks") | Differs | Stonecutter instead of Chisel |
-| Burns in a furnace for 4 ticks | Same | In game |
-| Recipes listed in the recipe viewer (NEI in the original, JEI here) | Untested | Not tested with JEI |
+| Burns in a furnace for 4 ticks | Same | PC step 11 |
+| Recipes listed in the recipe viewer (NEI in the original, JEI here) | Untested | JEI was not active in the test profile |
 | Block name shown by the look-at overlay (Waila in the original, Jade here) | Untested | Not tested with Jade |
 
 ## Marking blocks
 
-For each block: the name and texture were compared with the original's files (identical), and the block was placed in game.
+For each block: the name and texture were compared with the original's files (identical), and the block was placed in game on the PC (step 1: all 170).
 
 | Block | Kind | ID | Status |
 |---|---|---|---|
