@@ -2,13 +2,13 @@
 
 Audited 2026-12-05 against GTNH's [ModernMarkings](https://github.com/GTNewHorizons/ModernMarkings) 0.4.0 (Minecraft 1.7.10, commit `cfba350`).
 
-**Parity: 96% (198 of 206 rows are Same)** for the current source, version 0.4.2, which is **not released yet**. The released v0.4.0 and v0.4.1-alpha.1 scored 89% (184 of 206): they take only oak planks, allow markings on glass and differ on wall placement.
+**Parity: 96% (198 of 206 rows are Same)** for [v0.4.2](https://github.com/Joeypc6/ModernMarkings-Sunrise/releases/tag/v0.4.2). The earlier v0.4.0 and v0.4.1-alpha.1 scored 89% (184 of 206): they take only oak planks, allow markings on glass and differ on wall placement.
 
 170 of the rows are the individual marking blocks. Counting only the 36 item and behaviour rows, 28 are Same (78%), 5 Differ and 3 are Untested.
 
 No rows are Missing or Engine-blocked. The original has no screen, config option, command, entity or world generation. The in-game guide is an addition of this port and is not counted.
 
-Evidence: in-game runs on the Windows PC with Sunrise Dev `814d486`, package sha256 `e51c8022e584e26c5eb93fa3dc3721cd29d1e8d8270e8358e9e588b126fd7f93` (source commit `595ef093260c`, local until release): `tests/ingame.sh` 53 of 53 checks, reload 51 of 51, `tests/extra.sh` 7 of 7, 0 panics. Step and screenshot names below refer to those runs.
+Evidence: in-game runs on the Windows PC with Sunrise Dev `814d486`, package sha256 `e51c8022e584e26c5eb93fa3dc3721cd29d1e8d8270e8358e9e588b126fd7f93` (source of v0.4.2): `tests/ingame.sh` 53 of 53 checks, reload 51 of 51, `tests/extra.sh` 7 of 7, 0 panics. The released package (sha256 `523d253bd79c2c64b05b13d390c550ffc5c0adb1b29cd24a362a57caf367f0d2`) passed the same 53 checks and the reload. Step and screenshot names below refer to those runs.
 
 ## Items and behaviour
 
