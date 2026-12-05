@@ -2,7 +2,7 @@
 
 # Modern Markings for Sunrise
 
-**Version 0.4.2** targets [Sunrise Dev 814d486](https://github.com/sunrise-org/sunrise/releases/tag/dev-2026-12-02-814d486). It follows the original's placement rules and recipes; see [PARITY.md](PARITY.md). The W guide has not been rechecked with GuideME on this build. [v0.4.0](https://github.com/Joeypc6/ModernMarkings-Sunrise/releases/tag/v0.4.0) remains the version for Dev ba1f24e.
+**Version 0.4.3** targets [Sunrise Dev 814d486](https://github.com/sunrise-org/sunrise/releases/tag/dev-2026-12-02-814d486). It follows the original's placement rules and recipes; see [PARITY.md](PARITY.md). The W guide has not been rechecked with GuideME on this build. [v0.4.0](https://github.com/Joeypc6/ModernMarkings-Sunrise/releases/tag/v0.4.0) remains the version for Dev ba1f24e.
 
 
 ![Wall signs for electrical hazards, voltage tiers, first aid and exits above yellow floor arrows](docs/images/1-signs.jpg)
@@ -30,6 +30,10 @@ A port of [Modern Markings](https://github.com/GTNewHorizons/ModernMarkings) as 
 - One paper on any planks makes 64 Exit floor markings; paper beside the planks makes 64 Exit wall markings. The
   stonecutter turns any marking into any other of its kind (the original used Chisel). Markings burn for 4 ticks.
 - With the optional `guideme` library, W over a marking opens its guide page (English, German, Spanish).
+
+## Tests
+
+See [tests/README.md](tests/README.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Layout
 

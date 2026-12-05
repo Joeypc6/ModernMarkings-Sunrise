@@ -4,6 +4,8 @@ Audited 2026-12-05 against GTNH's [ModernMarkings](https://github.com/GTNewHoriz
 
 **Parity: 96% (198 of 206 rows are Same)** for [v0.4.2](https://github.com/Joeypc6/ModernMarkings-Sunrise/releases/tag/v0.4.2). The earlier v0.4.0 and v0.4.1-alpha.1 scored 89% (184 of 206): they take only oak planks, allow markings on glass and differ on wall placement.
 
+Version 0.4.3 has the same code, data and assets as v0.4.2, so this audit applies to it unchanged.
+
 170 of the rows are the individual marking blocks. Counting only the 36 item and behaviour rows, 28 are Same (78%), 5 Differ and 3 are Untested.
 
 No rows are Missing or Engine-blocked. The original has no screen, config option, command, entity or world generation. The in-game guide is an addition of this port and is not counted.

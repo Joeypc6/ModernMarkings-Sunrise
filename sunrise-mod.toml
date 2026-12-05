@@ -1,6 +1,6 @@
 id = "modernmarkings"
 name = "Modern Markings"
-version = "0.4.2"
+version = "0.4.3"
 description = "Floor and wall markings: lines, arrows, crossings, hazard stripes, letters, numbers, warning signs and voltage tiers. A port of GTNH's Modern Markings (GPL-3.0) to Sunrise."
 authors = ["Sunrise port: Joeypc6", "jurrejelle", "AminoGlycoSide148", "GTNewHorizons"]
 api = "0.2"
