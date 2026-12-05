@@ -1,0 +1,228 @@
+# Modern Markings: parity with the Java mod
+
+Audited 2026-12-05 against GTNH's [ModernMarkings](https://github.com/GTNewHorizons/ModernMarkings) 0.4.0 (Minecraft 1.7.10, commit `cfba350`).
+Releases audited: v0.4.0 (Sunrise Dev `ba1f24e`) and v0.4.1-alpha.1 (Dev `814d486`), which share the same gameplay code and resources.
+
+**Parity: 89% (184 of 206 rows are Same).**
+
+170 of the rows are the individual marking blocks. Counting only the 36 item and behaviour rows, 14 are Same (39%), 13 Differ and 9 are Untested.
+
+No rows are Missing or Engine-blocked. The original has no screen, config option, command, entity or world generation. The in-game guide is an addition of this port and is not counted.
+
+## Items and behaviour
+
+| Feature | Status | Evidence or difference |
+|---|---|---|
+| Chalk item: name, icon, stacks to 64, no use, no recipe | Same | Texture and name match; seen in the guide in game |
+| Creative tab: name, chalk icon, item order | Untested | Written from the original block list; the tab has not been opened in a test |
+| Floor marking lies on the floor with the top of the texture toward where the placer looked | Same | In-game facing checks and screenshots |
+| Wall marking lies on the wall and reads correctly from the front | Same | Screenshots of north and south facings; east and west use the same rotated model |
+| Thickness of the overlay | Differs | 0.1 pixel, original 0.008 pixel |
+| Item in inventory and hand | Differs | Flat icon of the texture; the original drew a tilted flat tile |
+| Floor marking turns to face the placer (four directions) | Same | In game: north, south, east, west |
+| Which blocks can hold a floor marking | Differs | Any full sturdy top face, so glass is accepted; the original refused glass and other see-through blocks |
+| Floor marking drops when the block below is removed | Same | In game |
+| Wall marking placed by clicking a wall | Differs | Checks the clicked wall; the original checked the wall in the look direction |
+| Wall marking placed by clicking the floor or ceiling | Differs | If there is no wall ahead it may attach to another adjacent wall; the original refused |
+| Which blocks can hold a wall marking | Differs | Any sturdy side face, so glass is accepted; the original refused glass |
+| Wall marking drops when its wall is removed | Same | In game |
+| No collision | Same | In game: walked through and over |
+| Not climbable | Same | In game |
+| Targeting outline of a floor marking | Differs | Thin visible outline; the original drew it at the world origin, so none was visible |
+| Targeting outline of a wall marking | Same | Same 0.01 block thickness (code) |
+| Breaks instantly with anything and drops itself | Same | In game |
+| No blast resistance | Untested | Set in the block data; no explosion test |
+| Stone sounds for place, break and step | Untested | Set in the block data; tests run muted |
+| Water washes floor markings away | Same | In game: washed away and dropped |
+| Water and lava wash wall markings away | Differs | Wall markings can be waterlogged and stay |
+| Lava washes floor markings away | Untested | Covered by the same block tag as water; not tested |
+| Nearby lava can set the marking on fire | Untested | Set in the block data; not tested |
+| Pistons push markings | Untested | Set in the block data; not tested |
+| Colour on maps | Differs | Floor markings show as white and wall markings not at all; the original used the carpet material grey (code) |
+| Emits no light and does not block light | Untested | Set in the block data; not measured |
+| Marking items stack to 64 | Same | In game |
+| Placed markings and their facing survive save and reload | Same | In game: 51 of 51 identical |
+| Crafting recipe for 64 Exit floor markings | Differs | Only oak planks; the original took any planks |
+| Crafting recipe for 64 Exit wall markings | Differs | Only oak planks; the original took any planks |
+| Changing floor markings into each other (Chisel group "Floor blocks") | Differs | Stonecutter instead of Chisel |
+| Changing wall markings into each other (Chisel group "Wall blocks") | Differs | Stonecutter instead of Chisel |
+| Burns in a furnace for 4 ticks | Same | In game |
+| Recipes listed in the recipe viewer (NEI in the original, JEI here) | Untested | Not tested with JEI |
+| Block name shown by the look-at overlay (Waila in the original, Jade here) | Untested | Not tested with Jade |
+
+## Marking blocks
+
+For each block: the name and texture were compared with the original's files (identical), and the block was placed in game.
+
+| Block | Kind | ID | Status |
+|---|---|---|---|
+| Black Line Floor Marking | Floor | `floor_marking_black_singleline` | Same |
+| White Arrow Floor Marking | Floor | `floor_marking_white_arrow` | Same |
+| White Lane Floor Marking | Floor | `floor_marking_white_lane` | Same |
+| White Lane Cross Floor Marking | Floor | `floor_marking_white_lane_cross` | Same |
+| White Line Floor Marking | Floor | `floor_marking_white_singleline` | Same |
+| White Square Floor Marking | Floor | `floor_marking_white_square` | Same |
+| White Hazard Line Floor Marking | Floor | `floor_marking_whiteblack_hazardline` | Same |
+| No Entry Floor Marking | Floor | `floor_marking_noentry` | Same |
+| No Step Floor Marking | Floor | `floor_marking_nostep` | Same |
+| Exit Floor Marking | Floor | `floor_marking_exit` | Same |
+| Yellow Arrow Floor Marking | Floor | `floor_marking_yellow_arrow` | Same |
+| Yellow Hazard Line Floor Marking | Floor | `floor_marking_yellow_hazardline` | Same |
+| Yellow Lane Floor Marking | Floor | `floor_marking_yellow_lane` | Same |
+| Yellow Sideline Floor Marking | Floor | `floor_marking_yellow_sideline` | Same |
+| Yellow Line Floor Marking | Floor | `floor_marking_yellow_singleline` | Same |
+| Yellow Square Floor Marking | Floor | `floor_marking_yellow_square` | Same |
+| Yellow Stripes Floor Marking | Floor | `floor_marking_yellow_stripes` | Same |
+| Yellow T Crossing Floor Marking | Floor | `floor_marking_yellow_t_crossing` | Same |
+| Yellow Crossing Floor Marking | Floor | `floor_marking_yellow_crossing` | Same |
+| Yellow Turn Floor Marking | Floor | `floor_marking_yellow_turn` | Same |
+| Yellow End Floor Marking | Floor | `floor_marking_yellow_end` | Same |
+| Yellow Danger Floor Marking | Floor | `floor_marking_danger_yellow` | Same |
+| White T Crossing Floor Marking | Floor | `floor_marking_white_t_crossing` | Same |
+| White Crossing Floor Marking | Floor | `floor_marking_white_crossing` | Same |
+| White Turn Floor Marking | Floor | `floor_marking_white_turn` | Same |
+| White End Floor Marking | Floor | `floor_marking_white_end` | Same |
+| White Sideline Floor Marking | Floor | `floor_marking_white_sideline` | Same |
+| Green T Crossing Floor Marking | Floor | `floor_marking_green_t_crossing` | Same |
+| Green Crossing Floor Marking | Floor | `floor_marking_green_crossing` | Same |
+| Green Turn Floor Marking | Floor | `floor_marking_green_turn` | Same |
+| Green End Floor Marking | Floor | `floor_marking_green_end` | Same |
+| Green Sideline Floor Marking | Floor | `floor_marking_green_sideline` | Same |
+| Green Square Floor Marking | Floor | `floor_marking_green_square` | Same |
+| Green Hazard Line Floor Marking | Floor | `floor_marking_green_hazardline` | Same |
+| Green Line Floor Marking | Floor | `floor_marking_green_singleline` | Same |
+| Blue T Crossing Floor Marking | Floor | `floor_marking_blue_t_crossing` | Same |
+| Blue Crossing Floor Marking | Floor | `floor_marking_blue_crossing` | Same |
+| Blue Turn Floor Marking | Floor | `floor_marking_blue_turn` | Same |
+| Blue End Floor Marking | Floor | `floor_marking_blue_end` | Same |
+| Blue Sideline Floor Marking | Floor | `floor_marking_blue_sideline` | Same |
+| Blue Square Floor Marking | Floor | `floor_marking_blue_square` | Same |
+| Blue Hazard Line Floor Marking | Floor | `floor_marking_blue_hazardline` | Same |
+| Blue Line Floor Marking | Floor | `floor_marking_blue_singleline` | Same |
+| Red T Crossing Floor Marking | Floor | `floor_marking_red_t_crossing` | Same |
+| Red Crossing Floor Marking | Floor | `floor_marking_red_crossing` | Same |
+| Red Turn Floor Marking | Floor | `floor_marking_red_turn` | Same |
+| Red End Floor Marking | Floor | `floor_marking_red_end` | Same |
+| Red Sideline Floor Marking | Floor | `floor_marking_red_sideline` | Same |
+| Red Square Floor Marking | Floor | `floor_marking_red_square` | Same |
+| Red Hazard Line Floor Marking | Floor | `floor_marking_red_hazardline` | Same |
+| Red Line Floor Marking | Floor | `floor_marking_red_singleline` | Same |
+| Red Danger Floor Marking | Floor | `floor_marking_danger_red` | Same |
+| Red X Floor Marking | Floor | `floor_marking_redx` | Same |
+| Orange T Crossing Floor Marking | Floor | `floor_marking_orange_t_crossing` | Same |
+| Orange Crossing Floor Marking | Floor | `floor_marking_orange_crossing` | Same |
+| Orange Turn Floor Marking | Floor | `floor_marking_orange_turn` | Same |
+| Orange End Floor Marking | Floor | `floor_marking_orange_end` | Same |
+| Orange Sideline Floor Marking | Floor | `floor_marking_orange_sideline` | Same |
+| Orange Square Floor Marking | Floor | `floor_marking_orange_square` | Same |
+| Orange Hazard Line Floor Marking | Floor | `floor_marking_orange_hazardline` | Same |
+| Orange Line Floor Marking | Floor | `floor_marking_orange_singleline` | Same |
+| Letter A Floor Marking | Floor | `floor_marking_letter_a` | Same |
+| Letter B Floor Marking | Floor | `floor_marking_letter_b` | Same |
+| Letter C Floor Marking | Floor | `floor_marking_letter_c` | Same |
+| Letter D Floor Marking | Floor | `floor_marking_letter_d` | Same |
+| Letter E Floor Marking | Floor | `floor_marking_letter_e` | Same |
+| Letter F Floor Marking | Floor | `floor_marking_letter_f` | Same |
+| Letter G Floor Marking | Floor | `floor_marking_letter_g` | Same |
+| Letter H Floor Marking | Floor | `floor_marking_letter_h` | Same |
+| Letter I Floor Marking | Floor | `floor_marking_letter_i` | Same |
+| Letter J Floor Marking | Floor | `floor_marking_letter_j` | Same |
+| Letter K Floor Marking | Floor | `floor_marking_letter_k` | Same |
+| Letter L Floor Marking | Floor | `floor_marking_letter_l` | Same |
+| Letter M Floor Marking | Floor | `floor_marking_letter_m` | Same |
+| Letter N Floor Marking | Floor | `floor_marking_letter_n` | Same |
+| Letter O Floor Marking | Floor | `floor_marking_letter_o` | Same |
+| Letter P Floor Marking | Floor | `floor_marking_letter_p` | Same |
+| Letter Q Floor Marking | Floor | `floor_marking_letter_q` | Same |
+| Letter R Floor Marking | Floor | `floor_marking_letter_r` | Same |
+| Letter S Floor Marking | Floor | `floor_marking_letter_s` | Same |
+| Letter T Floor Marking | Floor | `floor_marking_letter_t` | Same |
+| Letter U Floor Marking | Floor | `floor_marking_letter_u` | Same |
+| Letter V Floor Marking | Floor | `floor_marking_letter_v` | Same |
+| Letter W Floor Marking | Floor | `floor_marking_letter_w` | Same |
+| Letter X Floor Marking | Floor | `floor_marking_letter_x` | Same |
+| Letter Y Floor Marking | Floor | `floor_marking_letter_y` | Same |
+| Letter Z Floor Marking | Floor | `floor_marking_letter_z` | Same |
+| Exit Wall Marking | Wall | `wall_marking_exit` | Same |
+| Unit Wall Marking | Wall | `wall_marking_unit` | Same |
+| First Aid Wall Marking | Wall | `wall_marking_first_aid` | Same |
+| Fire Extinguisher Wall Marking | Wall | `wall_marking_fire_extinguisher` | Same |
+| 0 Wall Marking | Wall | `wall_marking_number_0` | Same |
+| 1 Wall Marking | Wall | `wall_marking_number_1` | Same |
+| 2 Wall Marking | Wall | `wall_marking_number_2` | Same |
+| 3 Wall Marking | Wall | `wall_marking_number_3` | Same |
+| 4 Wall Marking | Wall | `wall_marking_number_4` | Same |
+| 5 Wall Marking | Wall | `wall_marking_number_5` | Same |
+| 6 Wall Marking | Wall | `wall_marking_number_6` | Same |
+| 7 Wall Marking | Wall | `wall_marking_number_7` | Same |
+| 8 Wall Marking | Wall | `wall_marking_number_8` | Same |
+| 9 Wall Marking | Wall | `wall_marking_number_9` | Same |
+| No. Wall Marking | Wall | `wall_marking_number_no` | Same |
+| Numero Wall Marking | Wall | `wall_marking_number_numero` | Same |
+| Dash Wall Marking | Wall | `wall_marking_number_dash` | Same |
+| Comma Wall Marking | Wall | `wall_marking_number_comma` | Same |
+| Period Wall Marking | Wall | `wall_marking_number_period` | Same |
+| Chemical Wall Marking | Wall | `wall_marking_symbol_chemical` | Same |
+| Electric Wall Marking | Wall | `wall_marking_symbol_electric` | Same |
+| Fire Wall Marking | Wall | `wall_marking_symbol_fire` | Same |
+| Fluid Wall Marking | Wall | `wall_marking_symbol_fluid` | Same |
+| Frost Wall Marking | Wall | `wall_marking_symbol_frost` | Same |
+| Gears Wall Marking | Wall | `wall_marking_symbol_gears` | Same |
+| Laser Wall Marking | Wall | `wall_marking_symbol_laser` | Same |
+| Magic Wall Marking | Wall | `wall_marking_symbol_magic` | Same |
+| Mob Wall Marking | Wall | `wall_marking_symbol_mob` | Same |
+| Pinch Point Wall Marking | Wall | `wall_marking_symbol_pinch` | Same |
+| Production Wall Marking | Wall | `wall_marking_symbol_production` | Same |
+| Radiation Wall Marking 1 | Wall | `wall_marking_symbol_radiation` | Same |
+| Radiation Wall Marking 2 | Wall | `wall_marking_symbol_radiation_2` | Same |
+| Storage Wall Marking | Wall | `wall_marking_symbol_storage` | Same |
+| Warning Wall Marking | Wall | `wall_marking_warning_danger` | Same |
+| Arrow Left Wall Marking | Wall | `wall_marking_arrowleft` | Same |
+| Arrow Right Wall Marking | Wall | `wall_marking_arrowright` | Same |
+| Hazardline left corner Marking | Wall | `wall_marking_hazardline_left` | Same |
+| Hazardline right corner Wall Marking | Wall | `wall_marking_hazardline_right` | Same |
+| Hazard Diamond Wall Marking | Wall | `wall_marking_hazard_diamond` | Same |
+| EU Wall Marking | Wall | `wall_marking_voltage_eu` | Same |
+| Extreme Voltage Wall Marking | Wall | `wall_marking_voltage_ev` | Same |
+| Forge Energy Wall Marking | Wall | `wall_marking_voltage_fe` | Same |
+| High Voltage Wall Marking | Wall | `wall_marking_voltage_hv` | Same |
+| Insane Voltage Wall Marking | Wall | `wall_marking_voltage_iv` | Same |
+| Ludicrous Voltage Wall Marking | Wall | `wall_marking_voltage_luv` | Same |
+| Low Voltage Wall Marking | Wall | `wall_marking_voltage_lv` | Same |
+| MAX Voltage Wall Marking | Wall | `wall_marking_voltage_max` | Same |
+| Medium Voltage Wall Marking | Wall | `wall_marking_voltage_mv` | Same |
+| Per Tick Wall Marking | Wall | `wall_marking_voltage_pert` | Same |
+| Redstone Flux Wall Marking | Wall | `wall_marking_voltage_rf` | Same |
+| UEV Voltage Wall Marking | Wall | `wall_marking_voltage_uev` | Same |
+| UHV Voltage Wall Marking | Wall | `wall_marking_voltage_uhv` | Same |
+| UIV Voltage Wall Marking | Wall | `wall_marking_voltage_uiv` | Same |
+| UMV Voltage Wall Marking | Wall | `wall_marking_voltage_umv` | Same |
+| UV Voltage Wall Marking | Wall | `wall_marking_voltage_uv` | Same |
+| UXV Voltage Wall Marking | Wall | `wall_marking_voltage_uxv` | Same |
+| Zero Point Module Voltage Wall Marking | Wall | `wall_marking_voltage_zpm` | Same |
+| Letter A Wall Marking | Wall | `wall_marking_letter_a` | Same |
+| Letter B Wall Marking | Wall | `wall_marking_letter_b` | Same |
+| Letter C Wall Marking | Wall | `wall_marking_letter_c` | Same |
+| Letter D Wall Marking | Wall | `wall_marking_letter_d` | Same |
+| Letter E Wall Marking | Wall | `wall_marking_letter_e` | Same |
+| Letter F Wall Marking | Wall | `wall_marking_letter_f` | Same |
+| Letter G Wall Marking | Wall | `wall_marking_letter_g` | Same |
+| Letter H Wall Marking | Wall | `wall_marking_letter_h` | Same |
+| Letter I Wall Marking | Wall | `wall_marking_letter_i` | Same |
+| Letter J Wall Marking | Wall | `wall_marking_letter_j` | Same |
+| Letter K Wall Marking | Wall | `wall_marking_letter_k` | Same |
+| Letter L Wall Marking | Wall | `wall_marking_letter_l` | Same |
+| Letter M Wall Marking | Wall | `wall_marking_letter_m` | Same |
+| Letter N Wall Marking | Wall | `wall_marking_letter_n` | Same |
+| Letter O Wall Marking | Wall | `wall_marking_letter_o` | Same |
+| Letter P Wall Marking | Wall | `wall_marking_letter_p` | Same |
+| Letter Q Wall Marking | Wall | `wall_marking_letter_q` | Same |
+| Letter R Wall Marking | Wall | `wall_marking_letter_r` | Same |
+| Letter S Wall Marking | Wall | `wall_marking_letter_s` | Same |
+| Letter T Wall Marking | Wall | `wall_marking_letter_t` | Same |
+| Letter U Wall Marking | Wall | `wall_marking_letter_u` | Same |
+| Letter V Wall Marking | Wall | `wall_marking_letter_v` | Same |
+| Letter W Wall Marking | Wall | `wall_marking_letter_w` | Same |
+| Letter X Wall Marking | Wall | `wall_marking_letter_x` | Same |
+| Letter Y Wall Marking | Wall | `wall_marking_letter_y` | Same |
+| Letter Z Wall Marking | Wall | `wall_marking_letter_z` | Same |
