@@ -18,7 +18,7 @@ collision, so you walk over and through them, and they break instantly.
 
 ## Getting markings
 
-One paper on one oak plank makes 64 Exit floor markings; paper beside the plank makes 64 Exit wall markings.
+One paper on any planks makes 64 Exit floor markings; paper beside the planks makes 64 Exit wall markings.
 
 <RecipeFor id="floor_marking_exit" />
 

@@ -16,7 +16,7 @@ finas sin colisión: se pasa por encima y a través de ellas, y se rompen al ins
 
 ## Conseguir marcas
 
-Un papel sobre un tablón de roble da 64 marcas de suelo de salida; el papel al lado del tablón da 64 marcas de pared
+Un papel sobre cualquier tablón da 64 marcas de suelo de salida; el papel al lado del tablón da 64 marcas de pared
 de salida.
 
 <RecipeFor id="floor_marking_exit" />

@@ -142,28 +142,23 @@ def main():
             "properties": {
                 "hardness": 0.0, "explosion_resistance": 0.0, "sounds": "minecraft:stone", "occludes": False,
                 "push_reaction": "PUSH_PULL", "ignited_by_lava": True,
+                # MapColor.clothColor, Material.carpet's.
+                "map_color": 3,
             },
             "collision_shapes": {"default": []},
             "components": fuel,
         }
-        if kind == "floor":
-            # The carpet template: a flat block that pops off when its support goes; the Part keeps the original's
-            # rules (a solid top below, the placer's facing).
-            decl = {
-                "template": "minecraft:white_carpet",
-                "state_properties": {"facing": {"type": "enum", "values": ["north", "south", "west", "east"]}},
-                "default_state": {"facing": "north"},
-                "shapes": {"default": [[0, 0, 0, 1, OUTLINE, 1]]},
-                **common,
-            }
-        else:
-            # The ladder template: placed on the clicked side of a wall, or, clicking a floor or ceiling, on the wall
-            # the placer looks at; pops off when that wall goes. Not climbable (that is the minecraft:climbable tag).
-            decl = {
-                "template": "minecraft:ladder",
-                "shapes": {"properties": ["facing"], "values": {f: s for f, s in wall_shapes.items()}},
-                **common,
-            }
+        # Both kinds sit on the carpet template: flat, never waterlogged, dropped by a neighbour update when the Part's
+        # can_survive fails (src/lib.rs has MarkingFloor's and MarkingWall's rules).
+        shapes = ({"default": [[0, 0, 0, 1, OUTLINE, 1]]} if kind == "floor"
+                  else {"properties": ["facing"], "values": dict(wall_shapes)})
+        decl = {
+            "template": "minecraft:white_carpet",
+            "state_properties": {"facing": {"type": "enum", "values": ["north", "south", "west", "east"]}},
+            "default_state": {"facing": "north"},
+            "shapes": shapes,
+            **common,
+        }
         write(os.path.join(DATA, "sunrise", "block", name + ".json"), decl)
         write(os.path.join(DATA, "loot_table", "blocks", name + ".json"), {
             "type": "minecraft:block",
@@ -189,21 +184,20 @@ def main():
     for kind, ids in tags.items():
         write(os.path.join(DATA, "tags", "item", f"{kind}_markings.json"), {"values": ids})
         write(os.path.join(DATA, "tags", "block", f"{kind}_markings.json"), {"values": ids})
-    # Material.carpet: running water washes floor markings away (26.3 reads it from this tag, as for carpets). Wall
-    # markings are the ladder's: waterloggable, so water fills them instead.
+    # Material.carpet: water and lava wash every marking away (26.3 reads it from this tag, as for carpets).
     write(os.path.join(HERE, "data", "minecraft", "tags", "block", "washed_away_by_fluids.json"),
-          {"replace": False, "values": [f"#{NS}:floor_markings"]})
+          {"replace": False, "values": [f"#{NS}:floor_markings", f"#{NS}:wall_markings"]})
     write(os.path.join(DATA, "sunrise", "creative_tab", "main.json"), {
         "title": "itemGroup.modernmarkings.modernmarkings", "icon": "modernmarkings:chalk", "items": tab})
 
-    # ModRecipes: one paper on one oak plank (ItemStack(Blocks.planks) is meta 0), 64 markings.
+    # ModRecipes: one paper on any planks (a Block ingredient matches every metadata in 1.7.10), 64 markings.
     write(os.path.join(DATA, "recipe", "floor_marking_exit.json"), {
         "type": "minecraft:crafting_shaped", "category": "building",
-        "key": {"X": "minecraft:paper", "Y": "minecraft:oak_planks"}, "pattern": ["X", "Y"],
+        "key": {"X": "minecraft:paper", "Y": "#minecraft:planks"}, "pattern": ["X", "Y"],
         "result": {"id": f"{NS}:floor_marking_exit", "count": 64}})
     write(os.path.join(DATA, "recipe", "wall_marking_exit.json"), {
         "type": "minecraft:crafting_shaped", "category": "building",
-        "key": {"X": "minecraft:paper", "Y": "minecraft:oak_planks"}, "pattern": ["XY"],
+        "key": {"X": "minecraft:paper", "Y": "#minecraft:planks"}, "pattern": ["XY"],
         "result": {"id": f"{NS}:wall_marking_exit", "count": 64}})
 
     write(os.path.join(ASSETS, "lang", "en_us.json"), en)

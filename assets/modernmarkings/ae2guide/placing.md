@@ -12,11 +12,12 @@ navigation:
 looking as you place it, so an arrow points away from you. A floor marking drops as an item when the block under it
 is removed.
 
-**Wall markings** go on the side of a solid block. Click the side of a wall, or click the floor or ceiling while you
-look at a wall, and the marking faces you. A wall marking drops as an item when the block behind it is removed.
+**Wall markings** go on the side of a solid block. Look at a wall and click it: the marking faces you. If you click the
+floor or ceiling instead, the marking stands at the edge of the space nearest you, as in the original, and drops at
+the next change nearby unless a block is behind it. A wall marking drops as an item when the block behind it goes.
 
-Markings have no collision: players, mobs and items pass through them. Running water washes floor markings away.
-A piston pushes them, and a marking pushed off its support drops.
+Markings have no collision: players, mobs and items pass through them. Water and lava wash markings away. Glass,
+ice and leaves cannot hold them. A piston pushes them, and a marking pushed off its support drops.
 
 <GameScene zoom="3" interactive={true}>
   <ImportStructure src="scenes/placing.snbt" />

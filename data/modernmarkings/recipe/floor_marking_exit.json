@@ -3,7 +3,7 @@
   "category": "building",
   "key": {
     "X": "minecraft:paper",
-    "Y": "minecraft:oak_planks"
+    "Y": "#minecraft:planks"
   },
   "pattern": [
     "X",

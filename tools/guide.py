@@ -109,7 +109,7 @@ collision, so you walk over and through them, and they break instantly.
 
 ## Getting markings
 
-One paper on one oak plank makes 64 Exit floor markings; paper beside the plank makes 64 Exit wall markings.
+One paper on any planks makes 64 Exit floor markings; paper beside the planks makes 64 Exit wall markings.
 
 """ + RECIPES + """
 
@@ -130,11 +130,12 @@ Every marking also burns in a furnace, for 4 ticks.
 looking as you place it, so an arrow points away from you. A floor marking drops as an item when the block under it
 is removed.
 
-**Wall markings** go on the side of a solid block. Click the side of a wall, or click the floor or ceiling while you
-look at a wall, and the marking faces you. A wall marking drops as an item when the block behind it is removed.
+**Wall markings** go on the side of a solid block. Look at a wall and click it: the marking faces you. If you click the
+floor or ceiling instead, the marking stands at the edge of the space nearest you, as in the original, and drops at
+the next change nearby unless a block is behind it. A wall marking drops as an item when the block behind it goes.
 
-Markings have no collision: players, mobs and items pass through them. Running water washes floor markings away.
-A piston pushes them, and a marking pushed off its support drops.
+Markings have no collision: players, mobs and items pass through them. Water and lava wash markings away. Glass,
+ice and leaves cannot hold them. A piston pushes them, and a marking pushed off its support drops.
 
 """ + SCENE_PLACING.format(root="") + "\n",
         "intro": {
@@ -173,7 +174,7 @@ ohne Kollision: Man läuft über und durch sie, und sie gehen sofort kaputt.
 
 ## Markierungen herstellen
 
-Ein Papier auf einem Eichenbrett ergibt 64 Ausgang-Bodenmarkierungen; Papier neben dem Brett ergibt 64
+Ein Papier auf beliebigen Brettern ergibt 64 Ausgang-Bodenmarkierungen; Papier neben den Brettern ergibt 64
 Ausgang-Wandmarkierungen.
 
 """ + RECIPES + """
@@ -195,12 +196,12 @@ Jede Markierung brennt außerdem 4 Ticks lang im Ofen.
 in die du beim Setzen schaust: Ein Pfeil zeigt von dir weg. Wird der Block darunter entfernt, fällt die Markierung als
 Gegenstand ab.
 
-**Wandmarkierungen** kommen an die Seite eines festen Blocks. Klicke auf die Seite einer Wand, oder klicke auf Boden
-oder Decke, während du auf eine Wand schaust: Die Markierung zeigt zu dir. Wird der Block dahinter entfernt, fällt sie
-als Gegenstand ab.
+**Wandmarkierungen** kommen an die Seite eines festen Blocks. Schau auf eine Wand und klicke sie an: Die Markierung
+zeigt zu dir. Klickst du stattdessen auf Boden oder Decke, steht sie wie im Original an der dir nächsten Kante und
+fällt bei der nächsten Änderung ab, wenn dahinter kein Block ist. Ohne den Block dahinter fällt sie als Gegenstand ab.
 
-Markierungen haben keine Kollision: Spieler, Kreaturen und Gegenstände gehen durch sie hindurch. Fließendes Wasser
-spült Bodenmarkierungen weg. Ein Kolben schiebt sie, und eine Markierung ohne Halt fällt ab.
+Markierungen haben keine Kollision: Spieler, Kreaturen und Gegenstände gehen durch sie hindurch. Wasser und Lava
+spülen Markierungen weg. Glas, Eis und Laub halten sie nicht. Ein Kolben schiebt sie, und eine Markierung ohne Halt fällt ab.
 
 """ + SCENE_PLACING.format(root="") + "\n",
         "intro": {
@@ -243,7 +244,7 @@ finas sin colisión: se pasa por encima y a través de ellas, y se rompen al ins
 
 ## Conseguir marcas
 
-Un papel sobre un tablón de roble da 64 marcas de suelo de salida; el papel al lado del tablón da 64 marcas de pared
+Un papel sobre cualquier tablón da 64 marcas de suelo de salida; el papel al lado del tablón da 64 marcas de pared
 de salida.
 
 """ + RECIPES + """
@@ -265,11 +266,12 @@ Las **marcas de suelo** van encima de un bloque con la cara superior sólida. La
 hacia donde miras al colocarla: una flecha apunta en dirección contraria a ti. Si se quita el bloque de debajo, la
 marca cae como objeto.
 
-Las **marcas de pared** van en el lado de un bloque sólido. Haz clic en el lado de una pared, o en el suelo o el techo
-mientras miras una pared: la marca queda mirando hacia ti. Si se quita el bloque de detrás, cae como objeto.
+Las **marcas de pared** van en el lado de un bloque sólido. Mira una pared y haz clic en ella: la marca queda mirando
+hacia ti. Si haces clic en el suelo o el techo, queda en el borde más cercano a ti, como en el original, y cae con el
+siguiente cambio si detrás no hay bloque. Si se quita el bloque de detrás, cae como objeto.
 
-Las marcas no tienen colisión: jugadores, criaturas y objetos las atraviesan. El agua que corre se lleva las marcas de
-suelo. Un pistón las empuja, y una marca que se queda sin apoyo cae.
+Las marcas no tienen colisión: jugadores, criaturas y objetos las atraviesan. El agua y la lava se llevan las
+marcas. El vidrio, el hielo y las hojas no las sostienen. Un pistón las empuja, y una marca que se queda sin apoyo cae.
 
 """ + SCENE_PLACING.format(root="") + "\n",
         "intro": {
@@ -413,7 +415,7 @@ def scenes():
         ((2, 2, 1), "wall_marking_warning_danger"),
     ]
     for pos, n in wall:
-        blocks.append((pos, m(n), {"facing": "south", "waterlogged": "false"}))
+        blocks.append((pos, m(n), {"facing": "south"}))
     snbt("showcase.snbt", (5, 3, 5), blocks)
 
     # Placing: one floor arrow each way, and a wall marking on each side of a pillar.
@@ -422,7 +424,7 @@ def scenes():
     for pos, f in (((2, 1, 0), "north"), ((4, 1, 2), "east"), ((2, 1, 4), "south"), ((0, 1, 2), "west")):
         blocks.append((pos, m("floor_marking_white_arrow"), {"facing": f}))
     for pos, f in (((2, 2, 1), "north"), ((3, 2, 2), "east"), ((2, 2, 3), "south"), ((1, 2, 2), "west")):
-        blocks.append((pos, m("wall_marking_arrowright"), {"facing": f, "waterlogged": "false"}))
+        blocks.append((pos, m("wall_marking_arrowright"), {"facing": f}))
     snbt("placing.snbt", (5, 3, 5), blocks)
 
 

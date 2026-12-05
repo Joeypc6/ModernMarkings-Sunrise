@@ -16,7 +16,7 @@ ohne Kollision: Man läuft über und durch sie, und sie gehen sofort kaputt.
 
 ## Markierungen herstellen
 
-Ein Papier auf einem Eichenbrett ergibt 64 Ausgang-Bodenmarkierungen; Papier neben dem Brett ergibt 64
+Ein Papier auf beliebigen Brettern ergibt 64 Ausgang-Bodenmarkierungen; Papier neben den Brettern ergibt 64
 Ausgang-Wandmarkierungen.
 
 <RecipeFor id="floor_marking_exit" />

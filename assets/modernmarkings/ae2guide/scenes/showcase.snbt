@@ -12,11 +12,11 @@
     {Name:"modernmarkings:floor_marking_noentry",Properties:{facing:"north"}},
     {Name:"modernmarkings:floor_marking_letter_a",Properties:{facing:"north"}},
     {Name:"modernmarkings:floor_marking_exit",Properties:{facing:"north"}},
-    {Name:"modernmarkings:wall_marking_symbol_electric",Properties:{facing:"south",waterlogged:"false"}},
-    {Name:"modernmarkings:wall_marking_voltage_hv",Properties:{facing:"south",waterlogged:"false"}},
-    {Name:"modernmarkings:wall_marking_first_aid",Properties:{facing:"south",waterlogged:"false"}},
-    {Name:"modernmarkings:wall_marking_exit",Properties:{facing:"south",waterlogged:"false"}},
-    {Name:"modernmarkings:wall_marking_warning_danger",Properties:{facing:"south",waterlogged:"false"}}
+    {Name:"modernmarkings:wall_marking_symbol_electric",Properties:{facing:"south"}},
+    {Name:"modernmarkings:wall_marking_voltage_hv",Properties:{facing:"south"}},
+    {Name:"modernmarkings:wall_marking_first_aid",Properties:{facing:"south"}},
+    {Name:"modernmarkings:wall_marking_exit",Properties:{facing:"south"}},
+    {Name:"modernmarkings:wall_marking_warning_danger",Properties:{facing:"south"}}
   ],
   blocks: [
     {pos:[0,0,0],state:0},

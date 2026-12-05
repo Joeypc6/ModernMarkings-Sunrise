@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#modernmarkings:floor_markings"
+    "#modernmarkings:floor_markings",
+    "#modernmarkings:wall_markings"
   ]
 }

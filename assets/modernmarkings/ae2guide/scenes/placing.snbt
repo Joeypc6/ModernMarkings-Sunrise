@@ -8,10 +8,10 @@
     {Name:"modernmarkings:floor_marking_white_arrow",Properties:{facing:"east"}},
     {Name:"modernmarkings:floor_marking_white_arrow",Properties:{facing:"south"}},
     {Name:"modernmarkings:floor_marking_white_arrow",Properties:{facing:"west"}},
-    {Name:"modernmarkings:wall_marking_arrowright",Properties:{facing:"north",waterlogged:"false"}},
-    {Name:"modernmarkings:wall_marking_arrowright",Properties:{facing:"east",waterlogged:"false"}},
-    {Name:"modernmarkings:wall_marking_arrowright",Properties:{facing:"south",waterlogged:"false"}},
-    {Name:"modernmarkings:wall_marking_arrowright",Properties:{facing:"west",waterlogged:"false"}}
+    {Name:"modernmarkings:wall_marking_arrowright",Properties:{facing:"north"}},
+    {Name:"modernmarkings:wall_marking_arrowright",Properties:{facing:"east"}},
+    {Name:"modernmarkings:wall_marking_arrowright",Properties:{facing:"south"}},
+    {Name:"modernmarkings:wall_marking_arrowright",Properties:{facing:"west"}}
   ],
   blocks: [
     {pos:[0,0,0],state:0},
